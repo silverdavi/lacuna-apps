@@ -1,0 +1,14 @@
+{
+  "repo": "hql287/Manta",
+  "url": "https://github.com/hql287/Manta",
+  "spdx": "MIT",
+  "licence_path": "LICENSE",
+  "copyright": [
+    "Copyright (c) 2017 Hung Quang Le"
+  ],
+  "files": [
+    "app/helpers/invoice.js",
+    "app/reducers/InvoicesReducer.jsx"
+  ],
+  "upstream_notice": false
+}

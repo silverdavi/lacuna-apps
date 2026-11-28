@@ -1,0 +1,97 @@
+{
+  "manifestVersion": 1,
+  "id": "lacuna.invoice-studio",
+  "name": "Invoice Studio",
+  "version": "0.1.0",
+  "summary": "Create itemized invoices, manage clients, track payments and aging, and export printable HTML or CSV.",
+  "description": "A small-business invoicing and accounts receivable workspace. Manage a client directory and reusable service catalog, build itemized invoices with tax and discount calculations, track Draft, Sent, Paid, and Overdue statuses, inspect aging KPIs, and export printable HTML invoices, CSV ledgers, and JSON backups.",
+  "category": "business",
+  "icon": "invoice",
+  "relationship": {
+    "kind": "standalone"
+  },
+  "maintainer": {
+    "type": "first-party",
+    "name": "Lacuna",
+    "url": "https://lacunaos.com"
+  },
+  "pricing": {
+    "model": "free",
+    "inAppPurchases": false,
+    "ads": false
+  },
+  "maturity": "demo-guided",
+  "entry": {
+    "type": "bundle",
+    "route": "/app/invoice-studio",
+    "bundle": "dist/index.html"
+  },
+  "requires": {
+    "hostApi": "^1.0.0",
+    "modules": {
+      "@lacuna/tokens": "^0.1.0",
+      "@lacuna/ui": "0.1.0",
+      "@lacuna/csv-parse": "0.1.0",
+      "@lacuna/file-save-open": "0.1.0",
+      "@lacuna/host-mock": "0.1.0"
+    }
+  },
+  "capabilities": [
+    "create:invoice",
+    "edit:invoice",
+    "export:csv"
+  ],
+  "permissions": {
+    "records": [
+      {
+        "kind": "invoice",
+        "access": [
+          "read",
+          "write",
+          "create"
+        ],
+        "purpose": "Store invoices, clients, service catalog items, and payment statuses"
+      }
+    ],
+    "platform": [
+      "files.pick",
+      "files.save"
+    ],
+    "network": {
+      "origins": []
+    },
+    "dataClasses": [],
+    "availability": {
+      "spaceTypes": [
+        "any"
+      ]
+    }
+  },
+  "sharing": {
+    "owns": [
+      "invoice"
+    ],
+    "reads": [],
+    "handoffs": []
+  },
+  "quality": {
+    "tests": [
+      "tests/acceptance.spec.ts"
+    ],
+    "themeMatrix": true,
+    "keyboardOnly": true,
+    "accessibilityScan": "axe",
+    "worksWithoutNetwork": true
+  },
+  "source": {
+    "repository": "https://github.com/silverdavi/lacuna-apps",
+    "license": "MIT"
+  },
+  "tags": [
+    "invoice",
+    "billing",
+    "clients",
+    "finance",
+    "receivables"
+  ]
+}
