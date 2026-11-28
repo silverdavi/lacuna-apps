@@ -1,0 +1,97 @@
+{
+  "manifestVersion": 1,
+  "id": "lacuna.slide-deck",
+  "name": "Slide Deck",
+  "version": "0.1.0",
+  "summary": "Author multi-slide presentations with layout templates, speaker notes, presenter mode, and HTML export.",
+  "description": "A presentation authoring and presenter workspace with Title, Bullets, Two-Column, Metrics, Quote, and Code slide layouts, speaker notes, slide reordering, a live keyboard-driven Presenter Mode with timer, deck templates, and standalone HTML, Markdown, and JSON export.",
+  "category": "productivity",
+  "icon": "slides",
+  "relationship": {
+    "kind": "standalone"
+  },
+  "maintainer": {
+    "type": "first-party",
+    "name": "Lacuna",
+    "url": "https://lacunaos.com"
+  },
+  "pricing": {
+    "model": "free",
+    "inAppPurchases": false,
+    "ads": false
+  },
+  "maturity": "demo-guided",
+  "entry": {
+    "type": "bundle",
+    "route": "/app/slide-deck",
+    "bundle": "dist/index.html"
+  },
+  "requires": {
+    "hostApi": "^1.0.0",
+    "modules": {
+      "@lacuna/tokens": "^0.1.0",
+      "@lacuna/ui": "0.1.0",
+      "@lacuna/file-save-open": "0.1.0",
+      "@lacuna/host-mock": "0.1.0",
+      "@lacuna/use-undo-stack": "0.1.0"
+    }
+  },
+  "capabilities": [
+    "create:presentation",
+    "edit:presentation",
+    "export:deck"
+  ],
+  "permissions": {
+    "records": [
+      {
+        "kind": "presentation",
+        "access": [
+          "read",
+          "write",
+          "create"
+        ],
+        "purpose": "Store presentation decks, slide layouts, and speaker notes"
+      }
+    ],
+    "platform": [
+      "files.pick",
+      "files.save"
+    ],
+    "network": {
+      "origins": []
+    },
+    "dataClasses": [],
+    "availability": {
+      "spaceTypes": [
+        "any"
+      ]
+    }
+  },
+  "sharing": {
+    "owns": [
+      "presentation"
+    ],
+    "reads": [],
+    "handoffs": []
+  },
+  "quality": {
+    "tests": [
+      "tests/acceptance.spec.ts"
+    ],
+    "themeMatrix": true,
+    "keyboardOnly": true,
+    "accessibilityScan": "axe",
+    "worksWithoutNetwork": true
+  },
+  "source": {
+    "repository": "https://github.com/silverdavi/lacuna-apps",
+    "license": "MIT"
+  },
+  "tags": [
+    "slides",
+    "presentation",
+    "deck",
+    "presenter",
+    "markdown"
+  ]
+}
