@@ -1,0 +1,14 @@
+{
+  "repo": "open-spaced-repetition/ts-fsrs",
+  "url": "https://github.com/open-spaced-repetition/ts-fsrs",
+  "spdx": "MIT",
+  "licence_path": "LICENSE",
+  "copyright": [
+    "Copyright (c) 2023 Open Spaced Repetition"
+  ],
+  "files": [
+    "src/fsrs/algorithm.ts",
+    "src/fsrs/scheduler.ts"
+  ],
+  "upstream_notice": false
+}
