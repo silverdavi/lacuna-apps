@@ -1,0 +1,9 @@
+{
+  "repo": "reworkcss/css",
+  "url": "https://github.com/reworkcss/css",
+  "spdx": "MIT",
+  "licence_path": "LICENSE",
+  "copyright": ["Copyright (c) 2012 TJ Holowaychuk <tj@vision-media.ca>"],
+  "files": ["lib/parse/index.js"],
+  "upstream_notice": false
+}

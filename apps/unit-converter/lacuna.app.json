@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 1,
+  "id": "lacuna.unit-converter",
+  "name": "Unit Converter",
+  "version": "0.1.0",
+  "summary": "Convert across 12 physical unit categories with live multi-unit comparison tables.",
+  "description": "Convert values across Length, Mass, Temperature, Volume, Area, Speed, Time, Data Storage (SI and IEC), Pressure, Energy, Power, and Angle offline with instant all-unit breakdown tables.",
+  "category": "productivity",
+  "tags": ["converter", "conversion-suite", "units", "metric", "imperial", "science"],
+  "icon": "analytics",
+  "relationship": { "kind": "standalone" },
+  "maintainer": { "type": "first-party", "name": "Lacuna", "url": "https://lacunaos.com" },
+  "source": { "repository": "https://github.com/silverdavi/lacuna-apps", "license": "MIT" },
+  "pricing": { "model": "free", "inAppPurchases": false, "ads": false },
+  "maturity": "demo-working",
+  "entry": { "type": "bundle", "route": "/app/unit-converter", "bundle": "dist/index.html" },
+  "requires": {
+    "hostApi": "^1.0.0",
+    "modules": {
+      "@lacuna/tokens": "^0.1.0",
+      "@lacuna/ui": "^0.1.0",
+      "@lacuna/file-save-open": "0.1.0",
+      "@lacuna/host-mock": "0.1.0",
+      "@lacuna/use-clipboard": "0.1.0",
+      "@lacuna/use-local-record": "0.1.0"
+    }
+  },
+  "capabilities": ["convert:units->units", "edit:unit-converter"],
+  "permissions": {
+    "records": [
+      {
+        "kind": "unit-converter",
+        "access": ["read", "write", "create"],
+        "purpose": "Persist active unit category, value, and source/target units across reloads"
+      }
+    ],
+    "platform": ["files.save", "clipboard.write"],
+    "network": { "origins": [] },
+    "dataClasses": [],
+    "availability": { "spaceTypes": ["any"] }
+  },
+  "sharing": { "owns": ["unit-converter"], "reads": [], "handoffs": [] },
+  "quality": {
+    "tests": ["tests/acceptance.spec.ts"],
+    "themeMatrix": true,
+    "keyboardOnly": true,
+    "accessibilityScan": "axe",
+    "worksWithoutNetwork": true
+  }
+}

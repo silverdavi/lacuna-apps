@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 1,
+  "id": "lacuna.css-converter",
+  "name": "CSS Unit Converter",
+  "version": "0.1.0",
+  "summary": "Convert CSS units across px, rem, em, pt, vw, vh and CSS rules to React style JSON.",
+  "description": "Convert responsive CSS measurements across px, rem, em, pt, vw, vh, and percentages with custom root font size and viewport width/height, plus convert CSS declarations into React inline style objects or minified CSS offline.",
+  "category": "productivity",
+  "tags": ["converter", "conversion-suite", "css", "rem", "viewport", "react", "styles"],
+  "icon": "design",
+  "relationship": { "kind": "standalone" },
+  "maintainer": { "type": "first-party", "name": "Lacuna", "url": "https://lacunaos.com" },
+  "source": { "repository": "https://github.com/silverdavi/lacuna-apps", "license": "MIT" },
+  "pricing": { "model": "free", "inAppPurchases": false, "ads": false },
+  "maturity": "demo-working",
+  "entry": { "type": "bundle", "route": "/app/css-converter", "bundle": "dist/index.html" },
+  "requires": {
+    "hostApi": "^1.0.0",
+    "modules": {
+      "@lacuna/tokens": "^0.1.0",
+      "@lacuna/ui": "^0.1.0",
+      "@lacuna/file-save-open": "0.1.0",
+      "@lacuna/host-mock": "0.1.0",
+      "@lacuna/use-clipboard": "0.1.0",
+      "@lacuna/use-local-record": "0.1.0"
+    }
+  },
+  "capabilities": ["convert:css->styles", "edit:css-converter"],
+  "permissions": {
+    "records": [
+      {
+        "kind": "css-converter",
+        "access": ["read", "write", "create"],
+        "purpose": "Persist CSS root size, viewport settings, and active style snippet across reloads"
+      }
+    ],
+    "platform": ["files.save", "clipboard.write"],
+    "network": { "origins": [] },
+    "dataClasses": [],
+    "availability": { "spaceTypes": ["any"] }
+  },
+  "sharing": { "owns": ["css-converter"], "reads": [], "handoffs": [] },
+  "quality": {
+    "tests": ["tests/acceptance.spec.ts"],
+    "themeMatrix": true,
+    "keyboardOnly": true,
+    "accessibilityScan": "axe",
+    "worksWithoutNetwork": true
+  }
+}

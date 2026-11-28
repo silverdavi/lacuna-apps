@@ -1,0 +1,9 @@
+{
+  "repo": "convert-units/convert-units",
+  "url": "https://github.com/convert-units/convert-units",
+  "spdx": "MIT",
+  "licence_path": "LICENSE",
+  "copyright": ["Copyright (c) 2013-2021 Ben Ng"],
+  "files": ["src/definitions/length.ts", "src/definitions/temperature.ts"],
+  "upstream_notice": false
+}

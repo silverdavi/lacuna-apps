@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 1,
+  "id": "lacuna.timestamp-converter",
+  "name": "Timestamp Converter",
+  "version": "0.1.0",
+  "summary": "Convert Unix epochs, ISO 8601, RFC 2822, and world time zones offline.",
+  "description": "Parse Unix timestamps in seconds, milliseconds, microseconds, or nanoseconds alongside ISO 8601 and RFC 2822 dates, inspect world IANA time zones, ISO week numbers, and export JSON offline.",
+  "category": "productivity",
+  "tags": ["converter", "conversion-suite", "timestamp", "epoch", "iso8601", "timezone"],
+  "icon": "timesheets",
+  "relationship": { "kind": "standalone" },
+  "maintainer": { "type": "first-party", "name": "Lacuna", "url": "https://lacunaos.com" },
+  "source": { "repository": "https://github.com/silverdavi/lacuna-apps", "license": "MIT" },
+  "pricing": { "model": "free", "inAppPurchases": false, "ads": false },
+  "maturity": "demo-working",
+  "entry": { "type": "bundle", "route": "/app/timestamp-converter", "bundle": "dist/index.html" },
+  "requires": {
+    "hostApi": "^1.0.0",
+    "modules": {
+      "@lacuna/tokens": "^0.1.0",
+      "@lacuna/ui": "^0.1.0",
+      "@lacuna/file-save-open": "0.1.0",
+      "@lacuna/host-mock": "0.1.0",
+      "@lacuna/use-clipboard": "0.1.0",
+      "@lacuna/use-local-record": "0.1.0"
+    }
+  },
+  "capabilities": ["convert:timestamp->date", "edit:timestamp-converter"],
+  "permissions": {
+    "records": [
+      {
+        "kind": "timestamp-converter",
+        "access": ["read", "write", "create"],
+        "purpose": "Persist active timestamp input across reloads"
+      }
+    ],
+    "platform": ["files.save", "clipboard.write"],
+    "network": { "origins": [] },
+    "dataClasses": [],
+    "availability": { "spaceTypes": ["any"] }
+  },
+  "sharing": { "owns": ["timestamp-converter"], "reads": [], "handoffs": [] },
+  "quality": {
+    "tests": ["tests/acceptance.spec.ts"],
+    "themeMatrix": true,
+    "keyboardOnly": true,
+    "accessibilityScan": "axe",
+    "worksWithoutNetwork": true
+  }
+}

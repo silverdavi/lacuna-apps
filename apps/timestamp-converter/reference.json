@@ -1,0 +1,9 @@
+{
+  "repo": "date-fns/date-fns",
+  "url": "https://github.com/date-fns/date-fns",
+  "spdx": "MIT",
+  "licence_path": "LICENSE.md",
+  "copyright": ["Copyright (c) 2021 Sasha Koss and Lesha Koss"],
+  "files": ["src/getISOWeek/index.ts"],
+  "upstream_notice": false
+}

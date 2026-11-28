@@ -1,0 +1,9 @@
+{
+  "repo": "cryptocoinjs/bs58",
+  "url": "https://github.com/cryptocoinjs/bs58",
+  "spdx": "MIT",
+  "licence_path": "LICENSE",
+  "copyright": ["Copyright (c) 2013-2018 bs58 contributors"],
+  "files": ["index.js"],
+  "upstream_notice": false
+}

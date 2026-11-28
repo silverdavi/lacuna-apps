@@ -1,0 +1,9 @@
+{
+  "repo": "glideapps/quicktype",
+  "url": "https://github.com/glideapps/quicktype",
+  "spdx": "Apache-2.0",
+  "licence_path": "LICENSE",
+  "copyright": ["Copyright (c) 2017-2024 Quicktype contributors"],
+  "files": ["packages/quicktype-core/src/TypeBuilder.ts"],
+  "upstream_notice": false
+}

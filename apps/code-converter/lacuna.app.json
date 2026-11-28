@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 1,
+  "id": "lacuna.code-converter",
+  "name": "Code Schema Converter",
+  "version": "0.1.0",
+  "summary": "Generate TypeScript, JSON Schema, Zod, Go, Python, and GraphQL types from JSON.",
+  "description": "Paste any JSON payload offline to infer nested types and generate clean TypeScript interfaces, Draft-07 JSON Schema, Zod validators, Go structs, Python dataclasses, or GraphQL type definitions.",
+  "category": "productivity",
+  "tags": ["converter", "conversion-suite", "typescript", "zod", "json-schema", "go", "python"],
+  "icon": "database",
+  "relationship": { "kind": "standalone" },
+  "maintainer": { "type": "first-party", "name": "Lacuna", "url": "https://lacunaos.com" },
+  "source": { "repository": "https://github.com/silverdavi/lacuna-apps", "license": "MIT" },
+  "pricing": { "model": "free", "inAppPurchases": false, "ads": false },
+  "maturity": "demo-working",
+  "entry": { "type": "bundle", "route": "/app/code-converter", "bundle": "dist/index.html" },
+  "requires": {
+    "hostApi": "^1.0.0",
+    "modules": {
+      "@lacuna/tokens": "^0.1.0",
+      "@lacuna/ui": "^0.1.0",
+      "@lacuna/file-save-open": "0.1.0",
+      "@lacuna/host-mock": "0.1.0",
+      "@lacuna/use-clipboard": "0.1.0",
+      "@lacuna/use-local-record": "0.1.0"
+    }
+  },
+  "capabilities": ["convert:json->schema", "edit:code-converter"],
+  "permissions": {
+    "records": [
+      {
+        "kind": "code-converter",
+        "access": ["read", "write", "create"],
+        "purpose": "Persist active JSON payload, root type name, and target language across reloads"
+      }
+    ],
+    "platform": ["files.save", "clipboard.write"],
+    "network": { "origins": [] },
+    "dataClasses": [],
+    "availability": { "spaceTypes": ["any"] }
+  },
+  "sharing": { "owns": ["code-converter"], "reads": [], "handoffs": [] },
+  "quality": {
+    "tests": ["tests/acceptance.spec.ts"],
+    "themeMatrix": true,
+    "keyboardOnly": true,
+    "accessibilityScan": "axe",
+    "worksWithoutNetwork": true
+  }
+}
